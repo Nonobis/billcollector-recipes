@@ -139,6 +139,19 @@
       "verified_by": "maintainer"
     },
     {
+      "service": "suewag",
+      "name": "suewag",
+      "description": "German Energy Provider",
+      "sha256": "3d4caeacc9ff27e43363995c4861dc557d097bada5d676334bafb5ecf0e0f7b1",
+      "version": "1",
+      "origin": "community",
+      "updated": "2026-12-27",
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/tree/recipe/suewag-20261227",
+      "country": "DE",
+      "verified_at": "2026-12-27",
+      "verified_by": "community"
+    },
+    {
       "service": "winsim",
       "name": "WINSIM",
       "description": "Latest documents from the WINSIM customer portal",

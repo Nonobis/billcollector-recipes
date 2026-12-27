@@ -1,0 +1,83 @@
+$schema: recipe-pw-schema.yaml
+services:
+- serviceName: suewag
+  description: German Energy Provider
+  steps:
+  - step: 1
+    description: Open https://www.suewag.de
+    methods:
+    - method: goto
+      arguments:
+      - url: "https://www.suewag.de"
+  - step: 2
+    description: Click usercentrics-root
+    methods:
+    - method: get_by_id
+      arguments:
+      - id: "usercentrics-root"
+    - method: click
+    graceful: true
+  - step: 3
+    description: Navigate to https://online-service.suewag.de/sap/bc/ui5_ui5/sap/zisuumc_b2c_pri/index.html?CompanyID=SUEWAG
+    methods:
+    - method: goto
+      arguments:
+      - url: "https://online-service.suewag.de/sap/bc/ui5_ui5/sap/zisuumc_b2c_pri/index.html?CompanyID=SUEWAG"
+  - step: 4
+    description: 'Fill Benutzername: {{USERNAME}}'
+    methods:
+    - method: get_by_id
+      arguments:
+      - id: "__xmlview1--UsernameInput-inner"
+    - method: fill
+      arguments:
+      - value: "{{USERNAME}}"
+    graceful: true
+  - step: 5
+    description: 'Fill Passwort: {{PASSWORD}}'
+    methods:
+    - method: get_by_id
+      arguments:
+      - id: "__xmlview1--PasswordInput-inner"
+    - method: fill
+      arguments:
+      - value: "{{PASSWORD}}"
+    graceful: true
+  - step: 6
+    description: Click Login
+    methods:
+    - method: get_by_id
+      arguments:
+      - id: "__button1-BDI-content"
+    - method: click
+  - step: 7
+    description: Click __button13
+    methods:
+    - method: get_by_id
+      arguments:
+      - id: "__button13"
+    - method: click
+    graceful: true
+  - step: 8
+    description: Click Letzte Rechnungen anzeigen
+    methods:
+    - method: get_by_id
+      arguments:
+      - id: "__link20"
+    - method: click
+  - step: 9
+    description: Download the document.
+    methods:
+    - method: expect_download
+    steps:
+    - step: 10
+      description: Click __icon6-__xmlview2--invoiceTable-0
+      methods:
+      - method: get_by_id
+        arguments:
+        - id: "__icon6-__xmlview2--invoiceTable-0"
+      - method: click
+  - step: 11
+    description: Close the page.
+    methods:
+    - method: close
