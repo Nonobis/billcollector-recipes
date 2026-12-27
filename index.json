@@ -139,6 +139,19 @@
       "verified_by": "maintainer"
     },
     {
+      "service": "rgeb",
+      "name": "Régie Gaz Electricité de Bonneville",
+      "description": "Available invoice PDFs from the RGE Bonneville customer portal",
+      "sha256": "6841bbc1d3362b9830be61d861ab842f149f075ce27966ca300cb21ceac1cb69",
+      "version": "1",
+      "origin": "community",
+      "updated": "2026-12-27",
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/issues/10",
+      "country": "FR",
+      "verified_at": "2026-12-27",
+      "verified_by": "community"
+    },
+    {
       "service": "suewag",
       "name": "suewag",
       "description": "German Energy Provider",
