@@ -1,0 +1,101 @@
+$schema: recipe-pw-schema.yaml
+services:
+- serviceName: rgeb
+  description: Telechargement des factures de la RGEB (Regie Gaz Electricité de Bonneville / France)
+  steps:
+  - step: 1
+    description: Open the customer login page.
+    methods:
+    - method: goto
+      arguments:
+      - url: https://monagence-rgeb.multield.net/#/login
+  - step: 2
+    description: Dismiss the cookie notice if it is shown.
+    graceful: true
+    methods:
+    - method: get_by_role
+      arguments:
+      - role: button
+      - name: Fermer et poursuivre
+    - method: click
+      arguments:
+      - timeout: 3000
+  - step: 3
+    description: Sign in with the vault credentials or reuse the active session.
+    methods:
+    - method: login
+      arguments:
+      - success:
+          role: link
+          name: Mon compte
+        max_failures: 2
+        timeout_ms: 30000
+        session_timeout_ms: 3000
+    steps:
+    - step: 31
+      methods:
+      - method: get_by_label
+        arguments:
+        - text: Adresse mail
+        - exact: true
+      - method: fill
+        arguments:
+        - value: '{{USERNAME}}'
+    - step: 32
+      methods:
+      - method: get_by_label
+        arguments:
+        - text: Mot de passe
+        - exact: true
+      - method: fill
+        arguments:
+        - value: '{{PASSWORD}}'
+    submit:
+      step: 33
+      methods:
+      - method: get_by_role
+        arguments:
+        - role: button
+        - name: Me connecter
+      - method: click
+  - step: 4
+    description: Open invoice history.
+    methods:
+    - method: goto
+      arguments:
+      - url: https://monagence-rgeb.multield.net/#/factures
+  - step: 5
+    description: Expand every invoice year.
+    methods:
+    - method: locator
+      arguments:
+      - selector: ':nth-match(button[title="déplier le contenu"], 1)'
+    - method: click_until_absent
+      arguments:
+      - progress_selector: 'button[aria-label="Télécharger le duplicata de facture"]'
+        max_clicks: 20
+        timeout_ms: 120000
+  - step: 6
+    description: Give each invoice its reference as a stable key.
+    methods:
+    - method: bind_invoice_keys
+      arguments:
+      - locator:
+          selector: 'button[aria-label="Télécharger le duplicata de facture"]'
+        key_from:
+          row_cell: 2
+        key_format: raw
+        key_attribute: data-bc-invoice-key
+  - step: 7
+    description: Download available invoice PDFs.
+    methods:
+    - method: locator
+      arguments:
+      - selector: 'button[aria-label="Télécharger le duplicata de facture"]'
+    - method: download_all
+      arguments:
+      - key_attribute: data-bc-invoice-key
+        max_items: 200
+        timeout_ms: 600000
+        event_window_ms: 10000
+        incremental: true
