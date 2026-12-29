@@ -23,6 +23,23 @@
 - [ ] New provider: the live-run evidence above is the acceptance proof
       (there is no mock portal for new providers).
 
+## Run evidence
+
+Two trailers in the PR body (or a commit message) make the attestation;
+the `pr-evidence-gate` check binds the claim to the recipe file bytes
+changed in this PR:
+
+    Verified-At: 2026-12-25 10:00:00
+    Verified-Recipe-Sha256: <sha256 of the recipe file bytes the run used>
+
+- **Contribute → Push** (Mode A, or the Mode B PR summary) writes both
+  trailers from the verified run — paste the generated PR summary as-is.
+- **Hand-written PR:** add the two lines yourself, with the sha256 of the
+  exact recipe file bytes the verified run used.
+- **No verified run:** leave both lines out (do not guess a sha) — the PR
+  then reports `unverified`, and the maintainer spot-checks an install of
+  the recipe against a development build before merging.
+
 ## Closed-surface declaration
 
 - [ ] No method outside the engine's closed safety surface is used (the
