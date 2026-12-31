@@ -12,6 +12,17 @@
       "country": "DE"
     },
     {
+      "service": "back_market",
+      "name": "Back Market",
+      "description": "Seller invoices, service fee invoices and proofs of purchase from the Back Market France customer account",
+      "sha256": "cf3e5e257ba9d5bb47e762903d68db817c2956b4729382c8a452912016f20071",
+      "version": "1",
+      "origin": "community",
+      "updated": "2026-12-31",
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/issues/15",
+      "country": "FR"
+    },
+    {
       "service": "bge",
       "name": "Baltimore Gas & Electric",
       "description": "Current bill PDF from the Baltimore Gas and Electric (BGE) My Account portal",

@@ -1,0 +1,270 @@
+$schema: recipe-pw-schema.yaml
+services:
+- serviceName: back_market
+  description: Seller invoices, service fee invoices and proofs of purchase for
+    every shipped order of a backmarket.fr customer account.
+  steps:
+  - step: 1
+    description: Open the order list. Without a session it redirects to the login page.
+    methods:
+    - method: goto
+      arguments:
+      - url: https://www.backmarket.fr/fr-fr/dashboard/orders
+      - wait_until: domcontentloaded
+  - step: 2
+    description: Refuse optional cookies (absent once the choice is stored in the profile).
+    graceful: true
+    methods:
+    - method: locator
+      arguments:
+      - selector: '#didomi-notice-disagree-button'
+    - method: click
+      arguments:
+      - timeout: 8000
+  - step: 3
+    description: Sign in with e-mail then password, or reuse the stored session.
+    methods:
+    - method: login
+      arguments:
+      - success: &orders
+          selector: '[data-qa="order-list"], [data-qa="empty-orderlines"]'
+        max_failures: 1
+        session_timeout_ms: 8000
+        timeout_ms: 30000
+    phases:
+    - success:
+        selector: '#password'
+      steps:
+      - step: 31
+        methods:
+        - method: locator
+          arguments:
+          - selector: '#email'
+        - method: fill
+          arguments:
+          - value: '{{USERNAME}}'
+      submit:
+        step: 32
+        methods:
+        - method: locator
+          arguments:
+          - selector: '#email'
+        - method: press
+          arguments:
+          - key: Enter
+    - success: *orders
+      steps:
+      - step: 33
+        methods:
+        - method: locator
+          arguments:
+          - selector: '#password'
+        - method: fill
+          arguments:
+          - value: '{{PASSWORD}}'
+      submit:
+        step: 34
+        methods:
+        - method: locator
+          arguments:
+          - selector: '#password'
+        - method: press
+          arguments:
+          - key: Enter
+  - step: 4
+    description: Open the details of every order. Scrolling down also loads older orders.
+    methods:
+    - method: locator
+      arguments:
+      - selector: button[data-test="orderline-show-more-details"][aria-expanded="false"] >> nth=0
+    - method: click_until_absent
+      arguments:
+      - progress_selector: section[data-test="dashboard-product"]
+        max_clicks: 100
+        timeout_ms: 120000
+  - step: 5
+    description: Wait until the last opened order shows its documents.
+    methods:
+    - method: locator
+      arguments:
+      - selector: li:has(> button[data-test="orderline-show-more-details"][aria-expanded="true"]) >> nth=-1
+          >> section[data-qa="orderline-details-document-actions"]
+    - method: get_attribute
+      arguments:
+      - name: data-qa
+  - step: 6
+    description: Wait while older orders are loading.
+    methods:
+    - method: locator
+      arguments:
+      - selector: main:not(:has([data-test="lazy-load-loading-indicator"]))
+    - method: get_attribute
+      arguments:
+      - name: id
+  - step: 7
+    description: Open the details of older orders loaded by the previous scroll (nothing to do when all
+      are open).
+    methods:
+    - method: locator
+      arguments:
+      - selector: button[data-test="orderline-show-more-details"][aria-expanded="false"] >> nth=0
+    - method: click_until_absent
+      arguments:
+      - progress_selector: section[data-test="dashboard-product"]
+        max_clicks: 100
+        timeout_ms: 120000
+  - step: 8
+    description: Wait until the last opened order shows its documents.
+    methods:
+    - method: locator
+      arguments:
+      - selector: li:has(> button[data-test="orderline-show-more-details"][aria-expanded="true"]) >> nth=-1
+          >> section[data-qa="orderline-details-document-actions"]
+    - method: get_attribute
+      arguments:
+      - name: data-qa
+  - step: 9
+    description: Wait while older orders are loading.
+    methods:
+    - method: locator
+      arguments:
+      - selector: main:not(:has([data-test="lazy-load-loading-indicator"]))
+    - method: get_attribute
+      arguments:
+      - name: id
+  - step: 10
+    description: Open the details of older orders loaded by the previous scroll (nothing to do when all
+      are open).
+    methods:
+    - method: locator
+      arguments:
+      - selector: button[data-test="orderline-show-more-details"][aria-expanded="false"] >> nth=0
+    - method: click_until_absent
+      arguments:
+      - progress_selector: section[data-test="dashboard-product"]
+        max_clicks: 100
+        timeout_ms: 120000
+  - step: 11
+    description: Wait until the last opened order shows its documents.
+    methods:
+    - method: locator
+      arguments:
+      - selector: li:has(> button[data-test="orderline-show-more-details"][aria-expanded="true"]) >> nth=-1
+          >> section[data-qa="orderline-details-document-actions"]
+    - method: get_attribute
+      arguments:
+      - name: data-qa
+  - step: 12
+    description: Wait while older orders are loading.
+    methods:
+    - method: locator
+      arguments:
+      - selector: main:not(:has([data-test="lazy-load-loading-indicator"]))
+    - method: get_attribute
+      arguments:
+      - name: id
+  - step: 13
+    description: Open the details of older orders loaded by the previous scroll (nothing to do when all
+      are open).
+    methods:
+    - method: locator
+      arguments:
+      - selector: button[data-test="orderline-show-more-details"][aria-expanded="false"] >> nth=0
+    - method: click_until_absent
+      arguments:
+      - progress_selector: section[data-test="dashboard-product"]
+        max_clicks: 100
+        timeout_ms: 120000
+  - step: 14
+    description: Wait until the last opened order shows its documents.
+    methods:
+    - method: locator
+      arguments:
+      - selector: li:has(> button[data-test="orderline-show-more-details"][aria-expanded="true"]) >> nth=-1
+          >> section[data-qa="orderline-details-document-actions"]
+    - method: get_attribute
+      arguments:
+      - name: data-qa
+  - step: 15
+    description: Wait while older orders are loading.
+    methods:
+    - method: locator
+      arguments:
+      - selector: main:not(:has([data-test="lazy-load-loading-indicator"]))
+    - method: get_attribute
+      arguments:
+      - name: id
+  - step: 16
+    description: Key seller invoices by the tracking number of their order. Orders without a shipment keep
+      no key and wait for a later run.
+    methods:
+    - method: bind_invoice_keys
+      arguments:
+      - locator:
+          selector: section[data-qa="orderline-details-document-actions"] button[data-qa="orderline-action-order_bill"],
+            section[data-qa="orderline-details-document-actions"] button[data-qa="orderline-action-sale_certificate"]
+        key_from:
+          cell_selector: section[data-test="dashboard-product"] li:nth-child(2):has(+ li a[href^="http"]:not([href*="backmarket."]))
+            > div > div:last-child
+        key_attribute: data-bc-invoice-key
+        require_key: false
+        require_unique: false
+        incomplete_if:
+          selector: '[data-test="lazy-load-wrapper"]'
+  - step: 17
+    description: Key proofs of purchase by the tracking link, so that a seller invoice issued later has
+      its own key.
+    methods:
+    - method: bind_invoice_keys
+      arguments:
+      - locator:
+          selector: section[data-qa="orderline-details-document-actions"] button[data-qa="orderline-action-sale_certificate"]
+        key_from:
+          cell_selector: section[data-test="dashboard-product"] a[href^="http"]:not([href*="backmarket."])
+        key_attribute: data-bc-invoice-key
+        require_key: false
+        require_unique: false
+        incomplete_if:
+          selector: '[data-test="lazy-load-wrapper"]'
+  - step: 18
+    description: Download the proof of purchase of every order, and the seller invoice where the seller
+      issued one.
+    methods:
+    - method: locator
+      arguments:
+      - selector: section[data-qa="orderline-details-document-actions"] button[data-qa="orderline-action-order_bill"][data-bc-invoice-key],
+          section[data-qa="orderline-details-document-actions"] button[data-qa="orderline-action-sale_certificate"][data-bc-invoice-key]:not([disabled])
+    - method: download_all
+      arguments:
+      - key_attribute: data-bc-invoice-key
+        max_items: 100
+        timeout_ms: 600000
+        event_window_ms: 5000
+        incremental: true
+  - step: 19
+    description: Key service fee invoices by the tracking link of their order.
+    methods:
+    - method: bind_invoice_keys
+      arguments:
+      - locator:
+          selector: section[data-qa="orderline-details-document-actions"] button[data-qa="orderline-action-service_fee_bill"]
+        key_from:
+          cell_selector: section[data-test="dashboard-product"] a[href^="http"]:not([href*="backmarket."])
+        key_attribute: data-bc-service-fee-key
+        require_key: false
+        require_unique: false
+        incomplete_if:
+          selector: '[data-test="lazy-load-wrapper"]'
+  - step: 20
+    description: Download the Back Market service fee invoices.
+    methods:
+    - method: locator
+      arguments:
+      - selector: section[data-qa="orderline-details-document-actions"] button[data-qa="orderline-action-service_fee_bill"][data-bc-service-fee-key]
+    - method: download_all
+      arguments:
+      - key_attribute: data-bc-service-fee-key
+        max_items: 100
+        timeout_ms: 600000
+        event_window_ms: 5000
+        incremental: true
