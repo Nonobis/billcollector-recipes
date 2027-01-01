@@ -30,7 +30,7 @@ services:
           name: Mon compte
         max_failures: 2
         timeout_ms: 30000
-        session_timeout_ms: 3000
+        session_timeout_ms: 15000
     steps:
     - step: 31
       methods:
@@ -99,3 +99,98 @@ services:
         timeout_ms: 600000
         event_window_ms: 10000
         incremental: true
+  - step: 8
+    description: Open the stored documents (Mes documents).
+    methods:
+    - method: goto
+      arguments:
+      - url: https://monagence-rgeb.multield.net/#/documents
+  # The portal can show "Aucun document récent" for a moment before the cards.
+  - step: 9
+    description: Give the stored documents time to appear. None is fine.
+    graceful: true
+    methods:
+    - method: locator
+      arguments:
+      - selector: ael-piece-jointe-card
+    - method: first
+    - method: get_attribute
+      arguments:
+      - name: class
+        timeout: 10000
+  - step: 10
+    description: Check that the list has loaded, with documents or the empty message.
+    methods:
+    - method: locator
+      arguments:
+      - selector: 'ael-piece-jointe-card, main :text("Aucun document récent")'
+    - method: first
+    - method: get_attribute
+      arguments:
+      - name: class
+  # Every stored document, invoice or not, has this same button label.
+  - step: 11
+    description: Give each stored document its file name as a stable key.
+    methods:
+    - method: bind_invoice_keys
+      arguments:
+      - locator:
+          selector: 'ael-piece-jointe-card button[aria-label="Visualiser le duplicata de facture"]'
+        key_from:
+          row_selector: ael-piece-jointe-card
+          cell_selector: span.break-words
+        key_attribute: data-bc-document-key
+        allow_empty: true
+  - step: 12
+    description: Download every stored document that is not saved yet.
+    methods:
+    - method: locator
+      arguments:
+      - selector: 'ael-piece-jointe-card button[aria-label="Visualiser le duplicata de facture"]'
+    - method: download_all
+      arguments:
+      - key_attribute: data-bc-document-key
+        max_items: 200
+        timeout_ms: 600000
+        event_window_ms: 2500
+        incremental: true
+        allow_empty: true
+  # The portal builds these files on request and their bytes change every time,
+  # so the button label is the key: each one is saved once, not at every run.
+  - step: 13
+    description: Give the documents made on request time to appear. None is fine.
+    graceful: true
+    methods:
+    - method: locator
+      arguments:
+      - selector: ':nth-match(main h3 + div.grid-cols-4 > button, 1)'
+    - method: get_attribute
+      arguments:
+      - name: class
+        timeout: 10000
+  - step: 14
+    description: Give each document made on request its label as a stable key.
+    methods:
+    - method: bind_invoice_keys
+      arguments:
+      - locator:
+          selector: 'main h3 + div.grid-cols-4 > button'
+        key_from:
+          row_selector: button
+          cell_selector: span > span
+        key_attribute: data-bc-document-key
+        allow_empty: true
+  - step: 15
+    description: Download every document made on request that is not saved yet.
+    methods:
+    - method: locator
+      arguments:
+      - selector: 'main h3 + div.grid-cols-4 > button'
+    - method: download_all
+      arguments:
+      - key_attribute: data-bc-document-key
+        max_items: 20
+        timeout_ms: 300000
+        event_window_ms: 10000
+        incremental: true
+        allow_empty: true
