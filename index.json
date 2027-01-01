@@ -84,9 +84,9 @@
     {
       "service": "eau_du_grand_lyon",
       "name": "Eau du Grand Lyon",
-      "description": "Available invoice PDFs from the Eau du Grand Lyon customer portal",
-      "sha256": "897148f931d93e932b44579e8d6c65c1226fb90fe5ba6a1e982e0a858b628132",
-      "version": "1",
+      "description": "Invoices and contract documents from the Eau du Grand Lyon customer portal",
+      "sha256": "9385e8960627a4e5a1f40d91d9dab400df79b13d7fdddbca9412f76cd34fc0dd",
+      "version": "2",
       "origin": "community",
       "updated": "2027-01-01",
       "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/issues/18",
