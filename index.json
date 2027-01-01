@@ -25,6 +25,17 @@
       "verified_by": "community"
     },
     {
+      "service": "bourse_direct",
+      "name": "Bourse Direct",
+      "description": "Original operation notices and monthly account statements for one PEA account",
+      "sha256": "7d067b3104e1fd0f9ef6ee06c4bd63e13791df901b3f98eb8733b5ff8f051e83",
+      "version": "1",
+      "origin": "community",
+      "updated": "2026-12-31",
+      "source": "https://github.com/s-t-e-f-a-n/BillCollector/issues/80",
+      "country": "FR"
+    },
+    {
       "service": "buhl",
       "name": "BUHL",
       "description": "Latest documents from the BUHL customer portal",
