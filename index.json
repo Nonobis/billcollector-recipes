@@ -84,11 +84,11 @@
     {
       "service": "freebox",
       "name": "Freebox",
-      "description": "Latest invoice from the Freebox customer portal",
-      "sha256": "374c6445107b629e2a63191c9c545efc978d9f1b27885760bf986a7db95abf09",
-      "version": "3",
+      "description": "Invoices and contract documents from the Freebox customer portal",
+      "sha256": "e06e51dbe7371334074fd568a4dcbe0a1fbe06b806571eb866b52496f1b1e0ab",
+      "version": "4",
       "origin": "community",
-      "updated": "2026-12-21",
+      "updated": "2027-01-01",
       "source": "https://github.com/s-t-e-f-a-n/BillCollector/pull/65",
       "country": "FR"
     },
