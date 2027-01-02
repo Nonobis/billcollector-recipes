@@ -76,3 +76,47 @@ services:
         timeout_ms: 600000
         event_window_ms: 10000
         incremental: true
+  - step: 8
+    description: Open the subscription menu.
+    methods:
+    - method: locator
+      arguments:
+      - selector: a.navbtn.monabo[href*='p=mon_abo']
+    - method: click
+      arguments:
+      - timeout: 30000
+  # The same link also sits in the collapsed side menu, where it is hidden.
+  - step: 9
+    description: Open the contract documents (terms, price list, change notices).
+    methods:
+    - method: locator
+      arguments:
+      - selector: a[href*='afficher-cgv.pl']:visible
+    - method: click
+      arguments:
+      - timeout: 30000
+  - step: 10
+    description: Wait for the contract documents.
+    methods:
+    - method: locator
+      arguments:
+      - selector: a[href*='/cgv/'][href$='.pdf']
+    - method: first
+    - method: get_attribute
+      arguments:
+      - name: href
+        timeout: 30000
+  # The file name carries the publication date, so a new edition has a new key.
+  - step: 11
+    description: Download every contract PDF that is not saved yet.
+    methods:
+    - method: locator
+      arguments:
+      - selector: a[href*='/cgv/'][href$='.pdf']
+    - method: download_all
+      arguments:
+      - key_attribute: href
+        max_items: 50
+        timeout_ms: 300000
+        event_window_ms: 10000
+        incremental: true

@@ -82,13 +82,24 @@
       "country": "DE"
     },
     {
+      "service": "eau_du_grand_lyon",
+      "name": "Eau du Grand Lyon",
+      "description": "Invoices and contract documents from the Eau du Grand Lyon customer portal",
+      "sha256": "9385e8960627a4e5a1f40d91d9dab400df79b13d7fdddbca9412f76cd34fc0dd",
+      "version": "2",
+      "origin": "community",
+      "updated": "2027-01-01",
+      "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/issues/18",
+      "country": "FR"
+    },
+    {
       "service": "freebox",
       "name": "Freebox",
-      "description": "Latest invoice from the Freebox customer portal",
-      "sha256": "374c6445107b629e2a63191c9c545efc978d9f1b27885760bf986a7db95abf09",
-      "version": "3",
+      "description": "Invoices and contract documents from the Freebox customer portal",
+      "sha256": "e06e51dbe7371334074fd568a4dcbe0a1fbe06b806571eb866b52496f1b1e0ab",
+      "version": "4",
       "origin": "community",
-      "updated": "2026-12-21",
+      "updated": "2027-01-01",
       "source": "https://github.com/s-t-e-f-a-n/BillCollector/pull/65",
       "country": "FR"
     },
@@ -163,14 +174,14 @@
     {
       "service": "rgeb",
       "name": "Régie Gaz Electricité de Bonneville",
-      "description": "Available invoice PDFs from the RGE Bonneville customer portal",
-      "sha256": "6841bbc1d3362b9830be61d861ab842f149f075ce27966ca300cb21ceac1cb69",
-      "version": "1",
+      "description": "Invoices and contract documents from the RGE Bonneville customer portal",
+      "sha256": "b6135b1b62c6bbf39c997e641c47ee0695dc09194681c666ce5df39e9688ba0b",
+      "version": "2",
       "origin": "community",
-      "updated": "2026-12-27",
+      "updated": "2027-01-01",
       "source": "https://github.com/s-t-e-f-a-n/billcollector-recipes/issues/10",
       "country": "FR",
-      "verified_at": "2026-12-27",
+      "verified_at": "2027-01-01",
       "verified_by": "community"
     },
     {
